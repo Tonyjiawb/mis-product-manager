@@ -1,0 +1,36 @@
+# 场景1 业务调研（可以让业务自己拿电脑选择）
+	mis-product-brainstorming
+	输入：/skill 业务当前想做什么事情，尽可能描述清晰。
+	过程：12-18个问题、2-4个方案的选择。每问必须套用"上下文三段式"（上游/下游/选错风险）。
+	输出：头脑风暴.md
+
+# 场景2 根据业务调研，生成产品文档（SRS/PRD、需求边界、接口文档、数据字典）
+	严格按以下步骤执行（v10：每个 skill 末尾会弹"现在修模糊点 / 仅存档 / 跳过"三选一）
+	1.SRS/PRD：mis-product-srs				过程：模块清单确认+跨模块并行生成；输出：srs.md
+	2.需求边界：mis-product-spec			过程：9-12个问题（每问套三段式上下文）+跨模块并行生成，输出：需求边界访谈.md
+	3.接口文档：mis-product-iface			过程：跨模块并行生成；输出：接口文档.md
+	4.数据字典：mis-product-data-dict		过程：跨模块并行生成；输出：数据字典.md
+	5.产品文档模糊扫：mis-product-ambiguity-scan	过程：被上面四个 skill 自动调起，也可以手动触发；输出模糊点报告.md
+
+# 场景3 报表类需求，生成产品文档
+	mis-product-report
+	输入：/skill 业务当前想做什么报表，进行简单描述。
+	过程：AI自行推理出问题，询问用户（每问必须套用上下文三段式）。
+	输出：RPT-<日期>-<短标题>.md
+
+# 场景4 竞品调研类
+	mis-product-design-competitor
+	输入：产品赛道/业务领域；
+	过程：无；
+	输出：竞品调研.md
+
+# 场景5 根据SRS/PRD、需求边界、接口文档、数据字典输出页面清单
+	mis-product-pagelist
+	输入：无/产品目录路径；
+	过程：页面清单生成后，如选择输出原型图，将跨页面并行生成多个 HTML；
+	输出：pageList.md & html格式的原型图（根据执行结果提示，选择是否输出原型图）
+
+# v10 新增能力（横切所有 skill）
+	① 上下文三段式提问：spec / brainstorming / report 的访谈，每问前必须给业务方"上游 / 下游 / 选错风险"三段上下文。
+	② 跨模块/跨页面并行生成：srs / spec / iface / data-dict / pagelist 的多文件输出阶段，由主进程 fan-out N 个子 Agent 并行写，禁止串行 Write。
+	③ 文档产出后立即模糊扫 + 三选一：srs / spec / iface / data-dict 末尾自动调 ambiguity-scan，弹出"现在逐条修复（推荐）/ 仅存档 / 跳过"，选修复则按上下文三段式模板逐条访谈并回写源文档。
